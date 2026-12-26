@@ -1,5 +1,7 @@
 # Pocketwave
 
+[Ouvrir Pocketwave](https://escanor2302.github.io/pocketwave/) · [Installer sur iPhone](docs/INSTALLATION.md#2-installer-sur-iphone)
+
 Pocketwave émule les jeux Game Boy et Game Boy Color dans le navigateur. Le dossier [public](public/) contient le site prêt à publier, avec son moteur WebAssembly, ses illustrations, sa police et les licences. **Aucune ROM commerciale ni sauvegarde personnelle n’est distribuée.**
 
 ## Utiliser l’application

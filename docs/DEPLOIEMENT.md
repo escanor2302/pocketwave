@@ -14,13 +14,13 @@ Pour une nouvelle copie du projet, choisir **Settings → Pages → Source → G
 
 ## Vérifier la version publiée
 
-Exécuter les commandes suivantes depuis le commit publié, en remplaçant le compte de l’exemple.
+Exécuter les commandes suivantes depuis le commit publié.
 
 ```sh
 node scripts/build.mjs
 node tests/fixtures/build-rom.mjs
-node tests/pages.mjs https://votre-compte.github.io/pocketwave/
-node tests/install.mjs https://votre-compte.github.io/pocketwave/
+node tests/pages.mjs https://escanor2302.github.io/pocketwave/
+node tests/install.mjs https://escanor2302.github.io/pocketwave/
 ```
 
 Le premier test navigateur compare les empreintes des fichiers avec le contenu local, vérifie le manifeste, les icônes et le WebAssembly, puis importe la cartouche libre Pulse GBC. Il vérifie la relance à froid sans réseau, la sauvegarde automatique et la restauration d’un état rapide dans des profils temporaires Chromium et WebKit. Le second teste l’installation et la relance en fenêtre autonome dans Chrome pour les tests, puis désinstalle cette copie. L’outil nécessite la version complète de Chromium, installée par `npx playwright install chromium`.

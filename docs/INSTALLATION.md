@@ -1,6 +1,6 @@
 # Installer Pocketwave sur iPhone
 
-Vous avez déjà l’adresse HTTPS de Pocketwave ? Passez directement à l’[installation sur iPhone](#2-installer-sur-iphone). Prévoyez une connexion pour la première ouverture depuis l’écran d’accueil. Une fois l’application mise en cache et vos jeux importés, vous pouvez jouer sans réseau.
+Ouvrez [Pocketwave dans Safari](https://escanor2302.github.io/pocketwave/) et passez directement à l’[installation sur iPhone](#2-installer-sur-iphone). Prévoyez une connexion pour la première ouverture depuis l’écran d’accueil. Une fois l’application mise en cache et vos jeux importés, vous pouvez jouer sans réseau.
 
 ## 1. Trouver la bonne adresse
 

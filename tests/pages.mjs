@@ -118,6 +118,7 @@ async function testPages(engine) {
   const progress = page => page.evaluate(() => Array.from(gameplay.core.ram.read().slice(0, 3)))
   try {
     let page = await open(false)
+    await page.click('#tutorial-skip')
     await checkCache(page, base)
     log('HTTP 200, portée /pocketwave/, manifeste, icônes iOS, cache et moteur WebAssembly conformes')
     if (engine === chromium) {

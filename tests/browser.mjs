@@ -59,6 +59,7 @@ async function validate(engine) {
   try {
     await launch()
     await open()
+    await click('#tutorial-skip')
     for (const [width, height] of [[320,568],[375,667],[430,932],[844,390],[667,375],[1280,800],[390,844]]) {
       await page.setViewportSize({ width, height })
       const bounds = await page.evaluate(() => {

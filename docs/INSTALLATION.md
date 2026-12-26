@@ -13,7 +13,9 @@ L’[hébergement par GitHub Actions](DEPLOIEMENT.md) utilise le dossier `public
 1. Ouvrez l’adresse HTTPS dans **Safari**, dans un onglet ordinaire.
 2. Touchez **Partager**, éventuellement dans le menu de la page, puis **Sur l’écran d’accueil**. Si l’action manque, cherchez-la dans **Modifier les actions**.
 3. Activez **Ouvrir comme app web** si l’option apparaît, puis touchez **Ajouter**. Les intitulés varient selon iOS. Consultez au besoin le [guide illustré d’Apple](https://support.apple.com/fr-fr/guide/iphone/iphea86e5236/ios).
-4. **Restez en ligne et lancez Pocketwave depuis sa nouvelle icône.** Attendez le témoin **Hors ligne prêt** dans l’application installée avant de couper le réseau.
+4. **Restez en ligne et lancez Pocketwave depuis sa nouvelle icône.** En portrait, attendez que le voyant en haut devienne vert avant de couper le réseau. Sur les grands écrans, il indique **Hors ligne prêt**.
+
+Le guide apparaît au premier lancement. Touchez les rubriques pour localiser les commandes, puis **Suivant** ou **Passer**. Retrouvez le parcours et le mini-guide des [triches et combats](TRICHES.md) dans **Réglages → Aide**.
 
 Importez vos jeux depuis cette icône. [WebKit sépare les données de l’app installée et de Safari](https://webkit.org/blog/14787/webkit-features-in-safari-17-2/). Si vous avez commencé dans Safari, exportez-y votre sauvegarde, puis importez le jeu et sa sauvegarde dans l’app installée.
 

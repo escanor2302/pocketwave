@@ -13,6 +13,12 @@ const binaries = new Map([
 export const safeSite = new Set([
   ...binaries.keys(), '.nojekyll', 'index.html', 'manifest.webmanifest', 'style.css', 'sw.js',
   'js/app.js', 'js/audio.js', 'js/core.js', 'js/input.js', 'js/player.js', 'js/storage.js',
+  'js/tutorial.js', 'tutorial.css',
+  ...['CheatEngine', 'CheatSession', 'CodePanel', 'CheatPanel', 'EncounterManager',
+    'FieldGate', 'GameGenieParser', 'GameSharkParser', 'Gen1Data', 'Gen1Save',
+    'InventoryEditor', 'InventoryPanel', 'MemoryAdapter', 'PokemonGen1Editor', 'PokemonPanel',
+    'RomProfileRegistry', 'SaveBackupManager', 'TrainerBattle', 'TrainerPanel',
+    'TrainerRoster'].map(name => 'js/cheats/' + name + '.js'),
   'vendor/binjgb/binjgb.js', 'vendor/binjgb/EMSCRIPTEN.txt', 'vendor/binjgb/LICENSE',
   'vendor/binjgb/MUSL.txt', 'vendor/space-grotesk/OFL.txt'
 ])

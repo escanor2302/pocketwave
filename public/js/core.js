@@ -75,6 +75,9 @@ export class Core {
     this.module = module
     checkSize(bytes.length)
     const pointer = module._malloc(bytes.length)
+    if (!pointer) throw new Error('Mémoire insuffisante pour la ROM.')
+    this.romPointer = pointer
+    this.romSize = bytes.length
     module.HEAPU8.set(bytes, pointer)
     // Ownership of the ROM allocation passes to emulator_new.
     const e = this.handle = module._emulator_new_simple(pointer, bytes.length, SAMPLE_RATE, BLOCK, 0)
@@ -137,7 +140,10 @@ export class Core {
     for (let i = 0; i < 128; i++) {
       const events = this.module._emulator_run_until_f64(this.handle, target)
       if (events & ~7) throw new Error('Instruction invalide. La ROM est peut-être corrompue.')
-      if (events & 1) frames++
+      if (events & 1) {
+        frames++
+        this.onFrame?.()
+      }
       if (events & 2) onAudio?.(this.audio)
       if (events & 4) return frames
     }
@@ -145,6 +151,7 @@ export class Core {
   }
 
   dispose() {
+    this.onFrame = null
     // The instance has no outside references after this session is dropped.
     this.module._joypad_delete(this.pad)
     this.module._emulator_delete(this.handle)

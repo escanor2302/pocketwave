@@ -13,11 +13,13 @@
   <link rel="apple-touch-icon" href="./assets/icon-180.png">
   <link rel="icon" href="./assets/icon-192.png">
   <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./tutorial.css">
   <script src="./vendor/binjgb/binjgb.js" defer></script>
   <script type="module" src="./js/app.js"></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="bolt" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-12h-7z"/></symbol>
     <symbol id="wave" viewBox="0 0 36 32"><path fill="currentColor" stroke="none" transform="translate(4 0) skewX(-12)" d="M1 12h5v8H1zM8 6h5v20H8zM15 1h5v30h-5zM22 8h5v16h-5zM29 12h5v8h-5z"/></symbol>
     <symbol id="library" viewBox="0 0 24 24"><path d="M3 4v16M7 4v16m4-15v15m4-15 4-1 3 15-4 1z"/></symbol>
     <symbol id="gear" viewBox="0 0 24 24"><path d="m9.5 4 .6-2h3.8l.6 2 2.8 1.6 2-.4 2 3.4-1.6 1.6v3.6l1.6 1.6-2 3.4-2-.4-2.8 1.6-.6 2h-3.8l-.6-2-2.8-1.6-2 .4-2-3.4 1.6-1.6v-3.6L2.7 8.6l2-3.4 2 .4z"/><circle cx="12" cy="12" r="3.5"/></symbol>
@@ -38,6 +40,7 @@
     <div class="brand"><svg aria-hidden="true"><use href="#wave"/></svg>Pocketwave</div>
     <nav>
       <button id="offline" title="Installation et stockage"><i></i><span>Préparation…</span></button>
+      <button id="open-cheats" class="nav-button" aria-label="Triches" title="Triches"><svg><use href="#bolt"/></svg><span>Triches</span></button>
       <button id="open-library" aria-label="Bibliothèque" class="nav-button"><svg><use href="#library"/></svg><span>Bibliothèque</span></button>
       <button id="open-settings" class="nav-button square" aria-label="Réglages" title="Réglages"><svg><use href="#gear"/></svg></button>
     </nav>
@@ -52,7 +55,7 @@
           <div class="screen">
             <canvas width="160" height="144" aria-label="Écran du jeu"></canvas>
             <div class="splash">
-              <button id="import-main" class="primary"><svg><use href="#upload"/></svg>Importer une ROM</button>
+              <button id="import-main" class="primary" disabled><svg><use href="#upload"/></svg>Importer une ROM</button>
               <small>Game Boy · Game Boy Color</small>
             </div>
             <button id="resume" hidden><span><svg><use href="#play"/></svg>Reprendre</span><strong></strong></button>
@@ -106,6 +109,7 @@
         <p class="notice storage-note"></p>
       </div>
     </section>
+    <section id="cheats" hidden></section>
     <section id="settings" hidden>
       <h2>Couleur de la console</h2>
       <div id="themes" class="pair">
@@ -116,10 +120,12 @@
       <h2>Commandes</h2>
       <p id="controller">Associez une manette Bluetooth puis appuyez sur un bouton.</p>
       <p>Clavier · flèches pour la croix, X et Z pour A et B, Entrée pour Start, Maj pour Select, Espace pour la pause.</p>
+      <h2>Aide</h2>
+      <button id="tutorial-start" class="wide">Relancer le tutoriel</button>
       <h2>Installation sur iPhone</h2>
       <p>Dans Safari, touchez Partager puis Sur l’écran d’accueil. Ouvrez l’icône avec Internet et attendez « Hors ligne prêt » avant d’importer vos jeux.</p>
       <p class="notice storage-note"></p>
-      <p class="credits">Pocketwave 1.0 · <a href="./vendor/binjgb/LICENSE" download="binjgb-MIT.txt">binjgb © Ben Smith, MIT</a> · <a href="./vendor/space-grotesk/OFL.txt" download="Space-Grotesk-OFL.txt">Space Grotesk, OFL</a></p>
+      <p class="credits">Pocketwave 1.1 · <a href="./vendor/binjgb/LICENSE" download="binjgb-MIT.txt">binjgb © Ben Smith, MIT</a> · <a href="./vendor/space-grotesk/OFL.txt" download="Space-Grotesk-OFL.txt">Space Grotesk, OFL</a></p>
     </section>
     <section id="volume" hidden>
       <label class="option" for="level">Volume du jeu <output id="percent"></output></label>

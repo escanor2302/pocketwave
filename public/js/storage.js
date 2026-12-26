@@ -22,7 +22,7 @@ export function connect() {
 }
 
 // Start writes immediately, including when a page is being backgrounded.
-function transact(stores, mode, action) {
+export function transact(stores, mode, action) {
   if (!database) return connect().then(() => transact(stores, mode, action))
   return new Promise((resolve, reject) => {
     const tx = database.transaction(stores, mode)
@@ -45,7 +45,7 @@ const table = Uint32Array.from({ length: 256 }, (_, value) => {
   for (let bit = 0; bit < 8; bit++) value = (value >>> 1) ^ ((value & 1) ? 0xedb88320 : 0)
   return value
 })
-function checksum(bytes) {
+export function checksum(bytes) {
   let value = 0xffffffff
   for (let i = 0; i < bytes.length; i++) value = table[(value ^ bytes[i]) & 255] ^ (value >>> 8)
   return (value ^ 0xffffffff) >>> 0
@@ -69,17 +69,19 @@ export const library = {
     })
   },
   remove(id) {
-    return transact(['games', 'roms', 'saves'], 'readwrite', open => {
+    return transact(['games', 'roms', 'saves', 'settings'], 'readwrite', open => {
+      for (const prefix of ['codes:', 'trainer:']) open('settings').delete(prefix + id)
       open('games').delete(id)
       open('roms').delete(id)
       open('saves').delete(keys(id))
     })
   },
-  checkpoint(id, core, slot = 'auto') {
+  checkpoint(id, core, slot = 'auto', codes) {
     const bytes = core.state.read()
     const state = { id, version: CORE_VERSION, date: Date.now(), bytes, checksum: checksum(bytes) }
     const ram = core.ram?.read()
-    return transact('saves', 'readwrite', open => {
+    return transact(['saves', 'settings'], 'readwrite', open => {
+      if (codes) open('settings').put(codes, 'codes:' + id)
       const store = open('saves')
       store.put(state, [id, 'auto'])
       if (slot !== 'auto') store.put(state, [id, slot])

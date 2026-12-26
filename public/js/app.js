@@ -1,5 +1,6 @@
 import { inspectRom, readLocalFile } from './core.js'
 import { Player } from './player.js'
+import { setupTutorial } from './tutorial.js'
 import { library, connect, storageStatus } from './storage.js'
 
 const $ = selector => document.querySelector(selector)
@@ -40,23 +41,42 @@ function refresh() {
   $('#toggle span').textContent = idle ? 'Reprendre' : 'Pause'
   $('#toggle').setAttribute('aria-label', $('#toggle span').textContent)
   $('#rate b').textContent = '×' + player.speed
-  $('#reset-game').disabled = !active
+  const battling = Boolean(player.cheats?.trainer?.active)
+  $('#reset-game').disabled = !active || battling
+  $('#open-library').disabled = $('#open-saves').disabled = battling
+  $('#open-cheats').classList.toggle('enabled', Boolean(player.cheats?.active || battling))
   $('#fps').hidden = !player.running || !preferences.fps
   icon('#open-volume', preferences.volume && player.speed === 1 ? 'sound' : 'mute')
 }
 
 function toggle() {
-  if (loading || panel.open) return
+  if (loading || panel.open || $('#tutorial[open]')) return
   if (!player.core) return openPanel('games')
   if (player.running) player.pause()
   else player.play()
 }
 
 export const player = new Player($('canvas'), {
+  finishBattle: result => perform(async () => {
+    await player.finishBattle(result)
+    if (!panel.open) player.play()
+  }).catch(report),
   toggle, notice, error: report, change: refresh,
   recover: () => confirm('L’état automatique est endommagé ou incompatible. Le remplacer et redémarrer avec la sauvegarde du jeu si disponible ?'),
   rate: fps => { $('#fps').textContent = fps.toFixed(1) + ' FPS' }
 })
+
+async function perform(action) {
+  if (loading) throw new Error('Une opération est déjà en cours.')
+  loading = true
+  try {
+    await player.pending
+    await action()
+  } finally {
+    loading = false
+    refresh()
+  }
+}
 
 async function updateStorage(request = false) {
   const text = await storageStatus(request)
@@ -69,7 +89,14 @@ async function launch(game, options) {
   loading = true
   player.unlock()
   try {
-    await player.load(game, options)
+    try {
+      await player.load(game, options)
+    } catch (error) {
+      if (options?.safe || options?.state || options?.ram ||
+          !(await library.setting('codes:' + game.id))?.some(entry => entry.enabled) ||
+          !confirm('Échec du lancement. Réessayer avec les codes désactivés ?')) throw error
+      await player.load(game, { ...options, safe: true })
+    }
     recent = game
     resumeAfterPanel = false
     if (panel.open) panel.close()
@@ -238,7 +265,7 @@ async function importRam() {
   player.unlock()
   const ram = await readLocalFile(file)
   $('#sav').value = ''
-  await launch(player.game, { ram, restart: true })
+  await launch(player.game, { ram, restart: true, safe: true, reason: 'Import de sauvegarde' })
 }
 
 function configure(save = false) {
@@ -274,10 +301,14 @@ async function openPanel(id) {
   }
   for (const section of panel.querySelectorAll('section')) section.hidden = section.id !== id
   panel.scrollTop = 0
-  $('#heading').textContent = { games: 'Bibliothèque', saves: 'Sauvegardes', volume: 'Volume', settings: 'Réglages' }[id]
+  $('#heading').textContent = { games: 'Bibliothèque', saves: 'Sauvegardes', volume: 'Volume', settings: 'Réglages', cheats: 'Triches' }[id]
   try {
     if (id === 'games') await showGames()
     if (id === 'saves') await showSaves()
+    if (id === 'cheats') {
+      const { showCheats } = await import('./cheats/CheatPanel.js')
+      await showCheats($('#cheats'), { player, notice, perform, panel, report })
+    }
     if (id === 'settings') controllerStatus()
     updateStorage()
   } catch (error) { report(error) }
@@ -308,11 +339,13 @@ panel.addEventListener('close', () => {
   resumeAfterPanel = false
 })
 panel.onclick = event => {
-  if (event.target !== panel) return
+  if (event.target !== panel || loading) return
   const { top, bottom, left, right } = panel.getBoundingClientRect()
   if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) panel.close()
 }
-$('#close-panel').onclick = () => panel.close()
+panel.addEventListener('cancel', event => { if (loading) event.preventDefault() })
+$('#close-panel').onclick = () => { if (!loading) panel.close() }
+$('#open-cheats').onclick = () => openPanel('cheats')
 $('#toggle').onclick = $('#resume').onclick = toggle
 $('#rate').onclick = () => player.accelerate()
 $('#open-library').onclick = () => openPanel('games')
@@ -381,5 +414,7 @@ async function initialize() {
   Object.assign(preferences, await library.setting('preferences'))
   configure()
   await showRecent()
+  $('#import-main').disabled = false
+  await setupTutorial({ player, panel, notice })
 }
 initialize().catch(report)

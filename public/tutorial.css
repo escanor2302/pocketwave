@@ -1,0 +1,102 @@
+/* Keep the settings dialog in the top layer so the game stays paused. */
+#panel.tutorial-covered,
+#panel.tutorial-covered::backdrop {
+  opacity: 0;
+  pointer-events: none;
+  backdrop-filter: none;
+}
+#tutorial-cheats { margin-top: 8px }
+#tutorial {
+  position: fixed;
+  inset: 0;
+  padding: 0;
+  margin: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: hidden;
+}
+#tutorial::backdrop { background: transparent; backdrop-filter: none }
+#tutorial-safe {
+  position: absolute;
+  inset: calc(env(safe-area-inset-top) + 12px) calc(env(safe-area-inset-right) + 12px)
+    calc(env(safe-area-inset-bottom) + 12px) calc(env(safe-area-inset-left) + 12px);
+  pointer-events: none;
+}
+#tutorial-ring {
+  position: absolute;
+  pointer-events: none;
+  border: 2px solid var(--accent);
+  border-radius: 16px;
+  box-shadow: 0 0 0 200vmax #06060dd1, 0 0 26px var(--accent);
+}
+#tutorial-card {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 9px 20px 20px;
+  background: linear-gradient(150deg, #30313d, #20212b 80%);
+  border: 1px solid #ffffff27;
+  box-shadow: 0 18px 58px #0008, inset 0 1px #ffffff0f;
+  border-radius: 24px;
+}
+#tutorial button { min-height: 44px; font-size: 15px; padding: 0 12px; border-radius: 13px }
+#tutorial-head, #tutorial-actions, #tutorial-progress {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+#tutorial-step { color: var(--accent); font-weight: 700; font-size: 13px; letter-spacing: .035em }
+#tutorial #tutorial-skip { margin-right: -10px; background: none; border: 0; font-size: 14px; color: #ebebf3 }
+#tutorial-progress { gap: 5px }
+#tutorial-progress > * { flex: 1; height: 4px; background: #ffffff24; border-radius: 4px }
+#tutorial-progress b { background: var(--accent) }
+#tutorial-body { overflow: auto; overscroll-behavior: contain }
+#tutorial-title {
+  margin: 18px 0 12px;
+  font-size: clamp(20px, 5.7vw, 25px);
+  letter-spacing: -.04em;
+  line-height: 1.12;
+}
+/* The heading receives the initial reading position, not a clickable focus. */
+#tutorial-title[tabindex="-1"]:focus { outline: none }
+#tutorial-topics { display: flex; flex-wrap: wrap; gap: 5px }
+#tutorial-topics button { padding: 0 10px; min-height: 40px; font-size: 13px; border-radius: 11px }
+#tutorial-topics button[aria-pressed=true] {
+  border-color: var(--accent);
+  background: #0e0e158c;
+  color: var(--accent);
+}
+#tutorial-description { font-size: 15px; color: #dddde9; margin: 12px 0 0 }
+#tutorial-actions { margin-top: 18px }
+#tutorial-actions button { flex: 1 }
+@media (max-height: 470px), (max-width: 355px) {
+  #tutorial-card { padding: 4px 14px 12px; border-radius: 18px }
+  #tutorial-title { margin: 10px 0 8px; font-size: 20px }
+  #tutorial-description { font-size: 14px; line-height: 1.36; margin-top: 8px }
+  #tutorial-topics button { padding: 0 8px; min-height: 36px }
+  #tutorial-actions { margin-top: 10px }
+}
+@media (max-height: 340px) {
+  #tutorial-card { padding: 0 12px 9px }
+  #tutorial-title { margin: 8px 0 6px; font-size: 19px }
+  #tutorial-description { font-size: 13px; margin-top: 6px }
+  #tutorial-actions { margin-top: 7px }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #tutorial[open] #tutorial-card { animation: tutorial-enter .18s ease-out }
+  #tutorial-ring { transition: top .18s ease-out, left .18s ease-out, width .18s ease-out, height .18s ease-out }
+  #tutorial-progress > * { transition: background .16s ease }
+}
+@keyframes tutorial-enter {
+  from { opacity: 0; transform: translateY(6px) scale(.99) }
+}

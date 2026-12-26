@@ -17,6 +17,8 @@ La cible est Safari sur iOS récent, de préférence iOS 17 ou ultérieur pour l
 | `public/js/input.js` | Agrégation des contacts, du clavier et des manettes. |
 | `public/js/audio.js` | Programmation des blocs stéréo, gain, filtre et vidage des files d’attente. |
 | `public/js/storage.js` | Transactions IndexedDB, intégrité des états, demande de persistance et estimation de l’espace. |
+| `public/js/cheats/` | [Codes, profils, édition, entraînement et secours](TRICHES.md). |
+| `public/js/tutorial.js`, `public/tutorial.css` | Tutoriel hors ligne, mise en évidence des contrôles et guide facultatif. |
 | `scripts/worker.js`, `scripts/build.mjs` | Modèle du service worker et génération de `public/sw.js` avec inventaire des fichiers et version du cache. |
 | `scripts/art.mjs` | Paysage et icônes générés de façon déterministe sans ressource externe. |
 
@@ -42,8 +44,8 @@ La base IndexedDB version 1 est nommée selon le chemin de l’application. L’
 |---|---|
 | `games` | Empreinte, nom affiché, modèle, taille et date d’import. |
 | `roms` | Empreinte vers octets du jeu. La liste des jeux n’a pas à lire les ROM. |
-| `saves` | Paire empreinte et emplacement. `ram` contient la mémoire à batterie. `auto`, `1`, `2`, `3` contiennent les états du moteur. |
-| `settings` | Préférences et dernier jeu utilisé. |
+| `saves` | Paire empreinte et emplacement. `ram` contient la mémoire à batterie. `auto`, `1`, `2`, `3` contiennent les états du moteur. `safety` conserve le premier secours et les sept plus récents par jeu. |
+| `settings` | Préférences, dernier jeu, état des tutoriels, codes et dernier adversaire par empreinte. |
 
 Une transaction enregistre ensemble l’état automatique, la RAM disponible et l’éventuel état manuel. L’application effectue un point de reprise au lancement, environ toutes les dix secondes, dès le contrôle périodique d’une écriture RAM signalée par le cœur (environ une seconde), à la pause, sur `visibilitychange` vers l’arrière-plan et sur `pagehide`. Une interruption brutale peut empêcher le dernier enregistrement. Deux onglets actifs utilisant le même jeu risquent d’écraser la même progression.
 

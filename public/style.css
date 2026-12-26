@@ -597,3 +597,55 @@ body.focus .dock button { height: 46px; gap: 2px }
   .dock button { width: 42px }
   .dock { left: 12% }
 }
+
+/* Pocketwave tools */
+#open-cheats svg, #open-cheats.enabled { color: var(--accent) }
+#open-cheats.enabled { border-color: var(--accent) }
+@media (max-width: 760px) {
+  #open-cheats, #open-library { padding: 0; min-width: 42px; width: 42px }
+  #open-cheats span, #open-library span { display: none }
+}
+@media (max-width: 490px) {
+  #offline { width: 26px; padding: 0; height: 40px; justify-content: center }
+  #offline span { position: absolute; width: 1px; overflow: hidden; clip-path: inset(50%) }
+}
+@media (max-width: 355px) {
+  .brand { font-size: 15px; gap: 3px }
+  .brand svg { width: 23px }
+  #offline { width: 14px }
+}
+#cheats { font-size: 14px; line-height: 1.4 }
+#cheats label:not(.row,.option) { display: block; min-width: 0; color: #d3d5e0; font-size: 13px }
+#cheats :is(select, input:not([type=checkbox],[type=file]), textarea) {
+  display: block; font: inherit; font-size: 16px; width: 100%; color: white; min-width: 0;
+  background: #14151d; border: 1px solid #ffffff25; min-height: 44px; padding: 9px;
+  margin: 5px 0 10px; border-radius: 10px; color-scheme: dark; user-select: text;
+}
+#cheats input[type=checkbox] { width: 21px; height: 21px; flex: none; margin: 0 }
+#cheats button { overflow-wrap: anywhere; min-width: 0; line-height: 1.25; white-space: normal }
+#cheats button[aria-pressed=true] { border-color: var(--accent); color: var(--accent); background: #ffffff0c }
+#cheats input.inventory-quantity { width: 4.5em }
+#cheats input.inventory-money { width: 7em }
+#cheats .pair > *, #cheats .row > * { min-width: 0 }
+#cheats .row { flex-wrap: wrap }
+#cheats .option { padding: 12px 0; border-bottom: 1px solid var(--line) }
+#cheats :is(.pair, .wide, h3) { margin: 12px 0 }
+#cheats h3 { font-size: 16px }
+#cheats .code-entry b { min-width: 60px }
+#cheats textarea { font-family: ui-monospace, monospace; resize: vertical }
+#cheats .pokemon-section, #cheats details { background: #191a23; border-radius: 12px; padding: 0 12px; margin: 10px 0 }
+#cheats details[open] { padding-bottom: 10px }
+#cheats summary { cursor: pointer; padding: 14px 0; color: var(--light); font-weight: 600 }
+.pokemon-grid, .pokemon-stats, .tool-tabs { display: grid; align-items: center; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px }
+.pokemon-stats { grid-template-columns: 1fr .8fr 1.15fr .55fr; font-size: 12px; gap: 4px }
+#cheats .pokemon-stats input { padding: 4px }
+.tool-tabs { margin: 10px 0 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px }
+#cheats .tool-tabs button { font-size: 13px; padding: 4px; min-height: 44px }
+.tool-tabs .battle-tab { grid-column: span 3 }
+#cheats .tool-status { color: var(--light); font-size: 12px; font-weight: bold; letter-spacing: .03em; margin: 0 }
+#cheats .tool-head { display: flex; justify-content: space-between; align-items: center; gap: 8px }
+#cheats .tool-head button { font-size: 12px; padding: 6px 10px }
+@media (max-width: 360px) {
+  #cheats .tool-tabs button { font-size: 12px }
+  #cheats .pokemon-stats input { font-size: 14px }
+}

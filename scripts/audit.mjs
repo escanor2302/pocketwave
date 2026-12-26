@@ -11,6 +11,8 @@ const allowed = new Set([
   'scripts/policy.mjs', 'scripts/serve.mjs', 'scripts/worker.js',
   'tests/browser.mjs', 'tests/core.test.mjs', 'tests/pages.mjs', 'tests/install.mjs', 'tests/update.mjs',
   'tests/fixtures/build-rom.mjs', 'tests/fixtures/README.md',
+  'tests/codes.test.mjs', 'tests/gen1.test.mjs', 'tests/inventory.test.mjs', 'tests/trainer.test.mjs',
+  'tests/cheats.mjs', 'tests/tutorial.mjs', 'tests/safety.test.mjs', 'docs/TRICHES.md',
   'source/binjgb/CMakeLists.txt', 'source/binjgb/LICENSE',
   ...['builtin-palettes.def', 'common.c', 'common.h', 'emulator.c', 'emulator.h', 'joypad.c',
     'joypad.h', 'memory.c', 'memory.h', 'rewind.c', 'rewind.h', 'emscripten/exported.json',

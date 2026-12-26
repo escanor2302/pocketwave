@@ -6,8 +6,10 @@ Pocketwave émule les jeux Game Boy et Game Boy Color dans le navigateur. Le dos
 
 ## Utiliser l’application
 
+**Version 1.1** · Le tutoriel se relance dans **Réglages → Aide**. Pendant une partie, touchez l’éclair **Triches** pour gérer vos codes ou retrouver une copie de secours. Le [guide des triches et des combats](docs/TRICHES.md) détaille les outils de Pokémon Jaune en français et leurs limites.
+
 1. Suivez le [guide d’installation sur iPhone et de publication HTTPS gratuite](docs/INSTALLATION.md). Le workflow GitHub Actions publie uniquement les fichiers du dossier `public/` à chaque envoi sur `main`.
-2. Lancez l’icône de l’écran d’accueil en ligne une première fois et attendez **Hors ligne prêt**. Si vous avez une archive ZIP, décompressez-la dans Fichiers.
+2. Lancez l’icône de l’écran d’accueil en ligne une première fois et attendez le voyant vert **Hors ligne prêt** en portrait. Si vous avez une archive ZIP, décompressez-la dans Fichiers.
 3. Touchez **Importer une ROM** et sélectionnez votre fichier `.gb` ou `.gbc`. L’app détecte le mode couleur dans l’en-tête du jeu, même si son nom se termine par `.gb`.
 4. Pour changer de jeu, ouvrez **Bibliothèque**. Pour revenir à un instant précis, ouvrez **Sauvegardes**. Enregistrez aussi depuis le menu du jeu et exportez régulièrement un fichier `.sav`.
 

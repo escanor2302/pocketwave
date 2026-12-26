@@ -81,6 +81,7 @@ async function testUpdate(engine) {
   const cache = 'pocketwave:' + host.url + ':' + version
   try {
     const first = await open()
+    await first.click('#tutorial-skip')
     assert.deepEqual(await first.evaluate(() => caches.keys()), [cache])
     await first.setInputFiles('#rom', { name: 'Pulse.gbc', buffer: pulse, mimeType: 'application/octet-stream' })
     await first.waitForFunction(() => player.running && player.frames >= 20)

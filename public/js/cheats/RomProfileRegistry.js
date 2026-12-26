@@ -9,6 +9,19 @@ export const yellowFR = Object.freeze({
 })
 
 const profiles = new Map([[yellowFR.hash, yellowFR]])
+// Only verified graphical builds share the original French RAM layout.
+for (const [hash, title] of [
+  ['d50bbefdd005a4bf275648b47698559e269f96a35d2726473d090a205a575772', 'Jaune Enhanced · FR 1.0'],
+  ['69284f497916b958bdf6eed12d6d3d3c3388799016d7f374279643df38f90406', 'Jaune Enhanced · Pilote FR']
+]) {
+  profiles.set(hash, Object.freeze({ ...yellowFR, hash, title, sourceHash: yellowFR.hash }))
+}
+
+export function editionName(id) {
+  const entry = profiles.get(id)
+  return entry?.sourceHash ? entry.title : null
+}
+
 export async function identifyProfile(id, bytes) {
   const profile = profiles.get(id)
   if (!profile) return null

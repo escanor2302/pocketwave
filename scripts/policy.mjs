@@ -14,6 +14,7 @@ export const safeSite = new Set([
   ...binaries.keys(), '.nojekyll', 'index.html', 'manifest.webmanifest', 'style.css', 'sw.js',
   'js/app.js', 'js/audio.js', 'js/core.js', 'js/input.js', 'js/player.js', 'js/storage.js',
   'js/tutorial.js', 'tutorial.css',
+  'js/PatchCodec.js', 'js/PatchManager.js',
   ...['CheatEngine', 'CheatSession', 'CodePanel', 'CheatPanel', 'EncounterManager',
     'FieldGate', 'GameGenieParser', 'GameSharkParser', 'Gen1Data', 'Gen1Save',
     'InventoryEditor', 'InventoryPanel', 'MemoryAdapter', 'PokemonGen1Editor', 'PokemonPanel',

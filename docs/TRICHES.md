@@ -19,7 +19,15 @@ Les codes GameShark de type 01 écrivent en RAM de travail entre C000 et DFFF. L
 
 ## Profil Pokémon Jaune français
 
-Le profil est réservé à la ROM dont le SHA-256 est `77b31f874fd877fbf48757f315ffc3144e06fc7222aba6ac4eda2045ebf5d3fa`. Le moteur vérifie l’empreinte de la copie locale. Les autres ROM restent accessibles avec les codes universels. Noms, index internes des 151 espèces, attaques, statistiques de base et compatibilités proviennent de la cartouche importée. Les adresses de ce profil sont spécifiques à cette édition.
+Pocketwave vérifie le SHA-256 des octets de la cartouche locale. Les outils Pokémon reconnaissent l’édition française, Jaune Enhanced FR 1.0 et son pilote graphique. Les empreintes admises sont dans le [registre des profils](../public/js/cheats/RomProfileRegistry.js). Les autres ROM restent accessibles avec les codes universels. Noms, index internes des 151 espèces, attaques et statistiques de base proviennent de la cartouche importée. Les profils vérifiés partagent la disposition mémoire de l’édition française.
+
+### Appliquer un correctif local
+
+1. Exportez votre sauvegarde native depuis le jeu original et conservez-la dans Fichiers. Ouvrez **Bibliothèque**. Si le jeu source est actif, utilisez **Fermer le jeu** pour terminer sa sauvegarde.
+2. Sous l’original, touchez **Appliquer un correctif BPS ou IPS**. Choisissez un fichier local de confiance. Pour Jaune FR, seules les éditions graphiques reconnues peuvent être créées. Pocketwave ne fournit aucun jeu ni correctif.
+3. Vérifiez le nom et l’empreinte de destination avant de confirmer. Le format BPS vérifie les CRC de la source, du résultat et du correctif. IPS ne permet pas de vérifier la source attendue. Pocketwave vérifie aussi les en-têtes et les sommes globales des cartouches.
+4. Ouvrez la nouvelle entrée dans **Bibliothèque**. Ses sauvegardes et ses codes sont indépendants. Pour continuer une partie compatible, importez une copie du fichier natif `.sav` dans cette entrée. Gardez les états rapides et les listes de codes dans leur édition respective. Un code Game Genie ciblant des octets graphiques peut être incompatible.
+5. Pour revenir à la version précédente, ouvrez simplement l’original dans la bibliothèque. Aucune suppression n’est nécessaire.
 
 ### Rencontres et préréglages
 

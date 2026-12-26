@@ -1,4 +1,6 @@
 .tools/
+*.[bB][pP][sS]
+*.[iI][pP][sS]
 node_modules/
 artifacts/
 dist/

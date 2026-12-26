@@ -1,6 +1,8 @@
 import { inspectRom, readLocalFile } from './core.js'
 import { Player } from './player.js'
 import { setupTutorial } from './tutorial.js'
+import { importPatch } from './PatchManager.js'
+import { editionName } from './cheats/RomProfileRegistry.js'
 import { library, connect, storageStatus } from './storage.js'
 
 const $ = selector => document.querySelector(selector)
@@ -177,7 +179,12 @@ async function showGames() {
         panel.close()
       } else return launch(game)
     }, 'game')
-    open.append(graphic('play'), label(game.name, game.model + ' · ' + (game.size / 1024) + ' Kio'))
+    const edition = editionName(game.id)
+    const origin = game.patchSource
+      ? 'Copie ' + game.patchFormat + ' · source ' + game.patchSource.slice(0, 8)
+      : edition ? 'Copie modifiée' : 'Original'
+    open.append(graphic('play'), label(edition || game.name, origin + ' · ' + game.model + ' · ' +
+      game.size / 1024 + ' Kio · ' + game.id.slice(0, 8)))
     const remove = button('', async () => {
       if (loading || !confirm('Supprimer « ' + game.name + ' » et toutes ses sauvegardes locales ? Cette action est définitive.')) return
       await library.remove(game.id)
@@ -192,6 +199,32 @@ async function showGames() {
     remove.setAttribute('aria-label', 'Supprimer ' + game.name)
     row.append(open, remove)
     list.append(row)
+    if (game.id === player.game?.id) {
+      list.append(button('Fermer le jeu', () => perform(async () => {
+        await player.save()
+        resumeAfterPanel = false
+        player.unload()
+        await showGames()
+      }), 'wide'))
+    } else if (!game.patchSource && !edition) {
+      const input = element('input')
+      input.type = 'file'
+      input.hidden = true
+      input.onchange = () => {
+        const file = input.files[0]
+        input.value = ''
+        if (!file || !panel.open || player.game?.id === game.id) return
+        perform(async () => {
+          if (await importPatch(game, file)) {
+            await showGames()
+            notice('Copie ajoutée. Touchez son nom pour l’ouvrir.')
+          }
+        }).catch(report)
+      }
+      const patch = button('Appliquer un correctif BPS ou IPS', () => input.click(), 'wide')
+      patch.setAttribute('aria-label', 'Appliquer un correctif BPS ou IPS à ' + game.name)
+      list.append(input, patch)
+    }
   }
 }
 

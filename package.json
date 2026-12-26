@@ -1,0 +1,18 @@
+{
+  "name": "pocketwave",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "fixtures": "node tests/fixtures/build-rom.mjs",
+    "test": "node tests/fixtures/build-rom.mjs && node --test tests/*.test.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "test:pages": "node tests/fixtures/build-rom.mjs && node tests/pages.mjs && node tests/install.mjs && node tests/update.mjs",
+    "audit:git": "node scripts/audit.mjs",
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs && node tests/fixtures/build-rom.mjs && node --test tests/*.test.mjs && node tests/browser.mjs"
+  },
+  "devDependencies": { "playwright": "1.66.1" },
+  "engines": { "node": ">=22.12" }
+}

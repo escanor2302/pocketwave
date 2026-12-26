@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="fr" data-color="coral">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101116">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Pocketwave">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Pocketwave · Game Boy &amp; Game Boy Color</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./assets/icon-180.png">
+  <link rel="icon" href="./assets/icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./vendor/binjgb/binjgb.js" defer></script>
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="wave" viewBox="0 0 36 32"><path fill="currentColor" stroke="none" transform="translate(4 0) skewX(-12)" d="M1 12h5v8H1zM8 6h5v20H8zM15 1h5v30h-5zM22 8h5v16h-5zM29 12h5v8h-5z"/></symbol>
+    <symbol id="library" viewBox="0 0 24 24"><path d="M3 4v16M7 4v16m4-15v15m4-15 4-1 3 15-4 1z"/></symbol>
+    <symbol id="gear" viewBox="0 0 24 24"><path d="m9.5 4 .6-2h3.8l.6 2 2.8 1.6 2-.4 2 3.4-1.6 1.6v3.6l1.6 1.6-2 3.4-2-.4-2.8 1.6-.6 2h-3.8l-.6-2-2.8-1.6-2 .4-2-3.4 1.6-1.6v-3.6L2.7 8.6l2-3.4 2 .4z"/><circle cx="12" cy="12" r="3.5"/></symbol>
+    <symbol id="upload" viewBox="0 0 24 24"><path d="M4 15v4q0 2 2 2h12q2 0 2-2v-4M7 8l5-5 5 5m-5-5v12"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l13-8z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4h3v16H6zm9 0h3v16h-3z"/></symbol>
+    <symbol id="speed" viewBox="0 0 24 24"><path d="m3 5 9 7-9 7zm10 0 9 7-9 7z"/></symbol>
+    <symbol id="disk" viewBox="0 0 24 24"><path d="M4 3h12l5 5v12q0 1-1 1H4q-1 0-1-1V4q0-1 1-1ZM7 3v6h9V3M7 21v-8h10v8M13 6v.3"/></symbol>
+    <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q3.5 4 0 8M19 5q6 7 0 14"/></symbol>
+    <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 10l5 5m-5 0 5-5"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+    <symbol id="shrink" viewBox="0 0 24 24"><path d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></symbol>
+    <symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></symbol>
+  </svg>
+  <header>
+    <div class="brand"><svg aria-hidden="true"><use href="#wave"/></svg>Pocketwave</div>
+    <nav>
+      <button id="offline" title="Installation et stockage"><i></i><span>Préparation…</span></button>
+      <button id="open-library" aria-label="Bibliothèque" class="nav-button"><svg><use href="#library"/></svg><span>Bibliothèque</span></button>
+      <button id="open-settings" class="nav-button square" aria-label="Réglages" title="Réglages"><svg><use href="#gear"/></svg></button>
+    </nav>
+  </header>
+  <main>
+    <section class="device" aria-label="Console portable">
+      <div class="shoulder left"></div><div class="shoulder right"></div>
+      <div class="shell">
+        <div class="power" aria-hidden="true"><i></i>Power</div>
+        <div class="model" aria-hidden="true">PW-01 <i></i></div>
+        <div class="bezel">
+          <div class="screen">
+            <canvas width="160" height="144" aria-label="Écran du jeu"></canvas>
+            <div class="splash">
+              <button id="import-main" class="primary"><svg><use href="#upload"/></svg>Importer une ROM</button>
+              <small>Game Boy · Game Boy Color</small>
+            </div>
+            <button id="resume" hidden><span><svg><use href="#play"/></svg>Reprendre</span><strong></strong></button>
+            <output id="fps" hidden></output>
+          </div>
+          <div class="badge" aria-hidden="true"><svg><use href="#wave"/></svg>POCKETWAVE</div>
+        </div>
+        <div class="cross" role="group" aria-label="Croix directionnelle">
+          <div class="cross-shape">
+            <button data-key="up" aria-label="Haut"></button>
+            <button data-key="down" aria-label="Bas"></button>
+            <button data-key="left" aria-label="Gauche"></button>
+            <button data-key="right" aria-label="Droite"></button>
+            <i></i>
+          </div>
+        </div>
+        <div class="actions">
+          <button data-key="B">B</button>
+          <button data-key="A">A</button>
+        </div>
+        <div class="system-buttons">
+          <button data-key="select">Select</button>
+          <button data-key="start">Start</button>
+        </div>
+        <div class="speaker" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </section>
+    <div class="dock" role="group" aria-label="Commandes de jeu">
+      <button id="toggle" aria-label="Pause"><svg><use href="#pause"/></svg><span>Pause</span></button>
+      <button id="rate" title="Changer de vitesse"><svg><use href="#speed"/></svg><span>Vitesse <b>×1</b></span></button>
+      <button id="open-saves" aria-label="Sauvegardes"><svg><use href="#disk"/></svg><span>Sauvegardes</span></button>
+      <button id="open-volume" aria-label="Volume"><svg><use href="#sound"/></svg><span>Volume</span></button>
+      <button id="fullscreen" aria-label="Plein écran"><svg><use href="#expand"/></svg><span>Plein écran</span></button>
+    </div>
+  </main>
+  <dialog id="panel" aria-labelledby="heading">
+    <div class="panel-head"><h1 id="heading"></h1><button id="close-panel" class="square" aria-label="Fermer"><svg><use href="#close"/></svg></button></div>
+    <section id="games" hidden>
+      <button id="import-file" class="primary wide"><svg><use href="#upload"/></svg>Importer une ROM</button>
+      <p>Choisissez un fichier .gb ou .gbc dans Fichiers. Décompressez d’abord les archives ZIP. Vos jeux restent sur cet appareil.</p>
+      <div id="game-list"></div>
+      <p class="notice">Sur iPhone, ouvrez d’abord Pocketwave depuis l’écran d’accueil. Sa bibliothèque est distincte de celle de Safari.</p>
+    </section>
+    <section id="saves" hidden>
+      <p id="save-game"></p>
+      <div id="slots"></div>
+      <div id="battery">
+        <h2>Sauvegarde du jeu</h2>
+        <p>Le fichier .sav contient la progression enregistrée avec le menu du jeu. Les états rapides restent sur cet appareil.</p>
+        <div class="pair"><button id="export-ram">Exporter .sav</button><button id="import-ram">Importer .sav</button></div>
+        <p class="notice storage-note"></p>
+      </div>
+    </section>
+    <section id="settings" hidden>
+      <h2>Couleur de la console</h2>
+      <div id="themes" class="pair">
+        <button data-theme="coral">Corail</button><button data-theme="mint">Menthe</button><button data-theme="violet">Violet</button>
+      </div>
+      <label class="option">Afficher les images par seconde<input id="show-fps" type="checkbox"></label>
+      <button id="reset-game" class="wide"><svg><use href="#reset"/></svg>Redémarrer le jeu</button>
+      <h2>Commandes</h2>
+      <p id="controller">Associez une manette Bluetooth puis appuyez sur un bouton.</p>
+      <p>Clavier · flèches pour la croix, X et Z pour A et B, Entrée pour Start, Maj pour Select, Espace pour la pause.</p>
+      <h2>Installation sur iPhone</h2>
+      <p>Dans Safari, touchez Partager puis Sur l’écran d’accueil. Ouvrez l’icône avec Internet et attendez « Hors ligne prêt » avant d’importer vos jeux.</p>
+      <p class="notice storage-note"></p>
+      <p class="credits">Pocketwave 1.0 · <a href="./vendor/binjgb/LICENSE" download="binjgb-MIT.txt">binjgb © Ben Smith, MIT</a> · <a href="./vendor/space-grotesk/OFL.txt" download="Space-Grotesk-OFL.txt">Space Grotesk, OFL</a></p>
+    </section>
+    <section id="volume" hidden>
+      <label class="option" for="level">Volume du jeu <output id="percent"></output></label>
+      <input id="level" type="range" min="0" max="100" step="1" value="65" aria-label="Volume du jeu">
+      <p>Le son est actif à vitesse normale. L’accélération ×2 ou ×4 coupe le son.</p>
+      <button class="wide" id="mute-control">Couper le son</button>
+    </section>
+  </dialog>
+  <input type="file" id="rom" hidden>
+  <input type="file" id="sav" hidden>
+  <div id="message" role="status" hidden></div>
+  <noscript>Activez JavaScript pour lancer Pocketwave.</noscript>
+</body>
+</html>

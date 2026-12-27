@@ -4,6 +4,8 @@ import { Controls } from './input.js'
 import { library, validState } from './storage.js'
 import { CheatSession } from './cheats/CheatSession.js'
 import { nextRound, validateTrainer } from './cheats/TrainerRoster.js'
+import { HDRenderer } from './hd/HDRenderer.js'
+import { graphicsFor } from './hd/GraphicsSettings.js'
 
 export class Player {
   sound = new Sound()
@@ -20,8 +22,7 @@ export class Player {
         if (this.sound.context?.state !== 'running' && this.speed === 1) this.unlock()
       } else if (key === 'start') hooks.toggle()
     }, hooks.toggle)
-    this.screen = canvas.getContext('2d', { alpha: false })
-    this.image = this.screen.createImageData(160, 144)
+    this.canvas = canvas
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) this.pause()
     })
@@ -47,7 +48,10 @@ export class Player {
     ])
     if (!rom) throw new Error('Jeu introuvable. Réimportez sa ROM.')
     const next = new Core(module, rom)
+    const warn = () => this.hooks.notice('Rendu HD indisponible. Retour au mode Normal.')
+    const video = new HDRenderer(this.canvas, next, game.id, warn)
     let cheats
+    let graphics
     try {
       cheats = await CheatSession.create(next, game.id, rom, this.hooks.notice, safe, this.hooks.change)
       if (ram) cheats.validateRam(ram)
@@ -64,6 +68,7 @@ export class Player {
       }
       if (bytes) await library.add(game, bytes)
       await library.checkpoint(game.id, next, 'auto', safe ? cheats.engine.codes : undefined)
+      try { graphics = await graphicsFor(game.id) } catch { warn() }
     } catch (error) {
       next.dispose()
       throw error
@@ -77,7 +82,8 @@ export class Player {
     this.core = next
     this.frames = 0
     this.lastSave = this.lastRamCheck = performance.now()
-    this.screen.clearRect(0, 0, 160, 144)
+    this.video = video
+    if (graphics && !video.configure(graphics)) warn()
     this.paint()
     this.hooks.change()
     await library.set('recent', game.id).catch(this.hooks.error)
@@ -89,6 +95,7 @@ export class Player {
     this.cheats = null
     this.core?.dispose()
     this.core = this.game = null
+    this.video = null
     this.hooks.change()
   }
 
@@ -171,10 +178,17 @@ export class Player {
     this.hooks.change()
   }
 
-  paint() {
-    this.image.data.set(this.core.pixels)
-    this.screen.putImageData(this.image, 0, 0)
+  get graphicsStatus() { return this.video?.status }
+
+  exportTiles() { return this.video?.exportTiles() }
+
+  setGraphics(options) {
+    if (!this.video) return false
+    const configured = this.video.configure(options)
+    return this.video.paint() && configured
   }
+
+  paint() { this.video.paint() }
 
   loop = now => {
     if (!this.running) return

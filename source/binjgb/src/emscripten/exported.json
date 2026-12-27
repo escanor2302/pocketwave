@@ -11,6 +11,7 @@
 "_emulator_get_PC",
 "_emulator_get_SP",
 "_emulator_get_ticks_f64",
+"_emulator_trace_video",
 "_emulator_get_wram_ptr",
 "_emulator_new_simple",
 "_emulator_read_ext_ram",

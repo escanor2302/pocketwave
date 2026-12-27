@@ -4,7 +4,7 @@ import { chromium, webkit } from 'playwright'
 import { serve } from '../scripts/serve.mjs'
 
 const sample = await readFile(new URL('fixtures/pulse.gb', import.meta.url))
-const steps = ['welcome', 'install', 'import', 'controls', 'saves', 'options', 'codes', 'pokemon', 'protection']
+const steps = ['welcome', 'install', 'import', 'controls', 'saves', 'options', 'graphics', 'codes', 'pokemon', 'protection']
 const portrait = { width: 390, height: 844 }
 const landscape = { width: 667, height: 375 }
 
@@ -44,7 +44,7 @@ async function validate(engine) {
 
     await open()
     await step('welcome')
-    assert.equal(await page.locator('#tutorial-step').textContent(), 'Étape 1 sur 9')
+    assert.equal(await page.locator('#tutorial-step').textContent(), 'Étape 1 sur 10')
     assert(await page.locator('#tutorial-previous').isDisabled())
     await tap('tutorial-next')
     await step('install')
@@ -107,7 +107,7 @@ async function validate(engine) {
     assert.equal(before.running, false)
     await tap('tutorial-start')
     await step('welcome')
-    assert.equal(await page.locator('#tutorial-step').textContent(), 'Étape 1 sur 8')
+    assert.equal(await page.locator('#tutorial-step').textContent(), 'Étape 1 sur 9')
     await tap('tutorial-next')
     await step('import')
     await tap('tutorial-next')

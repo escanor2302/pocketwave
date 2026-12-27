@@ -1,4 +1,7 @@
 .tools/
+*.[pP][wW][hH][dD]
+*.[rR][gG][bB][aA]
+*.[tT][iI][lL][eE][sS].json
 *.[bB][pP][sS]
 *.[iI][pP][sS]
 node_modules/

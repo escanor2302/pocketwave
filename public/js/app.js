@@ -186,7 +186,7 @@ async function showGames() {
     open.append(graphic('play'), label(edition || game.name, origin + ' · ' + game.model + ' · ' +
       game.size / 1024 + ' Kio · ' + game.id.slice(0, 8)))
     const remove = button('', async () => {
-      if (loading || !confirm('Supprimer « ' + game.name + ' » et toutes ses sauvegardes locales ? Cette action est définitive.')) return
+      if (loading || !confirm('Supprimer « ' + game.name + ' », ses packs graphiques et toutes ses sauvegardes locales ? Cette action est définitive.')) return
       await library.remove(game.id)
       if (game.id === player.game?.id) {
         resumeAfterPanel = false
@@ -334,7 +334,7 @@ async function openPanel(id) {
   }
   for (const section of panel.querySelectorAll('section')) section.hidden = section.id !== id
   panel.scrollTop = 0
-  $('#heading').textContent = { games: 'Bibliothèque', saves: 'Sauvegardes', volume: 'Volume', settings: 'Réglages', cheats: 'Triches' }[id]
+  $('#heading').textContent = { games: 'Bibliothèque', saves: 'Sauvegardes', volume: 'Volume', settings: 'Réglages', cheats: 'Triches', graphics: 'Graphismes' }[id]
   try {
     if (id === 'games') await showGames()
     if (id === 'saves') await showSaves()
@@ -343,6 +343,10 @@ async function openPanel(id) {
       await showCheats($('#cheats'), { player, notice, perform, panel, report })
     }
     if (id === 'settings') controllerStatus()
+    if (id === 'graphics') {
+      const { showGraphics } = await import('./hd/GraphicsPanel.js')
+      if (panel.open && !$('#graphics').hidden) await showGraphics({ player, notice, perform, panel, report })
+    }
     updateStorage()
   } catch (error) { report(error) }
 }
@@ -385,6 +389,9 @@ $('#open-library').onclick = () => openPanel('games')
 $('#open-saves').onclick = () => openPanel('saves')
 $('#open-volume').onclick = () => openPanel('volume')
 $('#open-settings').onclick = $('#offline').onclick = () => openPanel('settings')
+$('#open-graphics').onclick = () => openPanel('graphics')
+$('#graphics-back').onclick = () => openPanel('settings')
+$('#graphics-library').onclick = () => openPanel('games')
 $('#import-main').onclick = () => recent ? launch(recent) : chooseFile('#rom')
 $('#import-file').onclick = () => chooseFile('#rom')
 $('#rom').onchange = importGame

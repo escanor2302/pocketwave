@@ -26,7 +26,7 @@ La couche Web s’organise autour de responsabilités séparées.
 
 ## Version épinglée et limites
 
-La révision de référence est [`666cb0c8cd52b9a34fcea8f4b3ff00f26dcba447`](https://github.com/binji/binjgb/tree/666cb0c8cd52b9a34fcea8f4b3ff00f26dcba447). Les deux artefacts amont forment une paire à mettre à jour ensemble.
+La révision de référence est [`666cb0c8cd52b9a34fcea8f4b3ff00f26dcba447`](https://github.com/binji/binjgb/tree/666cb0c8cd52b9a34fcea8f4b3ff00f26dcba447). Les valeurs ci-dessous identifient les deux fichiers amont de la version 1.1. La version 2.0 emploie la [paire recompilée avec la trace vidéo](HD.md). Toujours mettre à jour les deux fichiers ensemble.
 
 | Fichier amont | Taille | Empreinte SHA-256 du fichier amont |
 | --- | ---: | --- |

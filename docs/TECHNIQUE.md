@@ -18,6 +18,7 @@ La cible est Safari sur iOS récent, de préférence iOS 17 ou ultérieur pour l
 | `public/js/audio.js` | Programmation des blocs stéréo, gain, filtre et vidage des files d’attente. |
 | `public/js/storage.js` | Transactions IndexedDB, intégrité des états, demande de persistance et estimation de l’espace. |
 | `public/js/cheats/` | [Codes, profils, édition, entraînement et secours](TRICHES.md). |
+| `public/js/hd/` | [Rendu HD, composition et retour au natif](HD.md), [packs locaux](PACKS.md), préférences graphiques par jeu. |
 | `public/js/tutorial.js`, `public/tutorial.css` | Tutoriel hors ligne, mise en évidence des contrôles et guide facultatif. |
 | `scripts/worker.js`, `scripts/build.mjs` | Modèle du service worker et génération de `public/sw.js` avec inventaire des fichiers et version du cache. |
 | `scripts/art.mjs` | Paysage et icônes générés de façon déterministe sans ressource externe. |

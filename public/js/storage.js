@@ -70,7 +70,8 @@ export const library = {
   },
   remove(id) {
     return transact(['games', 'roms', 'saves', 'settings'], 'readwrite', open => {
-      for (const prefix of ['codes:', 'trainer:']) open('settings').delete(prefix + id)
+      for (const prefix of ['codes:', 'trainer:', 'graphics:', 'packs:']) open('settings').delete(prefix + id)
+      open('settings').delete(IDBKeyRange.bound(['texture', id, ''], ['texture', id, '\uffff']))
       open('games').delete(id)
       open('roms').delete(id)
       open('saves').delete(keys(id))

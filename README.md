@@ -1,4 +1,4 @@
-# Pocketwave
+# Pocketwave HD 2.0
 
 [Ouvrir Pocketwave](https://escanor2302.github.io/pocketwave/) · [Installer sur iPhone](docs/INSTALLATION.md#2-installer-sur-iphone)
 
@@ -6,7 +6,9 @@ Pocketwave émule les jeux Game Boy et Game Boy Color dans le navigateur. Le dos
 
 ## Utiliser l’application
 
-**Version 1.1** · Le tutoriel se relance dans **Réglages → Aide**. Pendant une partie, touchez l’éclair **Triches** pour gérer vos codes ou retrouver une copie de secours. Le [guide des triches et des combats](docs/TRICHES.md) détaille les outils de Pokémon Jaune en français et leurs limites.
+En cours de partie, ouvrez **Réglages → Graphismes** et choisissez **HD**. La 2.0 remplace les textures reconnues jusqu’en 640 × 576. Pour gérer des dessins personnalisés ou essayer Crépuscule dans Jaune Enhanced FR 1.1, consultez le [guide des packs](docs/PACKS.md). Le [fonctionnement du moteur](docs/HD.md) précise la couverture selon le jeu, les limites et les contrôles du rendu.
+
+Le tutoriel se relance dans **Réglages → Aide**. Pendant une partie, touchez l’éclair **Triches** pour gérer vos codes ou retrouver une copie de secours. Le [guide des triches et des combats](docs/TRICHES.md) détaille les outils de Pokémon Jaune en français et leurs limites.
 
 1. Suivez le [guide d’installation sur iPhone et de publication HTTPS gratuite](docs/INSTALLATION.md). Le workflow GitHub Actions publie uniquement les fichiers du dossier `public/` à chaque envoi sur `main`.
 2. Lancez l’icône de l’écran d’accueil en ligne une première fois et attendez le voyant vert **Hors ligne prêt** en portrait. Si vous avez une archive ZIP, décompressez-la dans Fichiers.

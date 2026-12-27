@@ -704,7 +704,25 @@ typedef uint32_t breakpoints_type;
 #define BREAKPOINTS_MASK (BREAKPOINTS_BIT_SIZE - 1)
 #define BREAKPOINTS_BANK_SHIFT (16 - BREAKPOINTS_SHIFT)
 #endif
+/* Pocketwave: keep provenance outside EmulatorState. Preserve the actual tile
+ * bytes and palette at fetch time, including raster changes and bank swaps. */
+typedef struct {
+  u32 identity;
+  u8 planes[16];
+  PaletteRGBA palette;
+} VideoTile;
+
+#define TRACE_LIMIT 2048
+typedef struct {
+  u32 generation, count;
+  u32 visible[SCREEN_HEIGHT * SCREEN_WIDTH];
+  u32 background[SCREEN_HEIGHT * SCREEN_WIDTH];
+  VideoTile tiles[TRACE_LIMIT];
+  u16 latest[3 * 8 * 1024];
+} VideoTrace;
+
 struct Emulator {
+  VideoTrace* video;
   EmulatorConfig config;
   FileData file_data;
   CartInfo cart_infos[MAX_CART_INFOS];
@@ -2285,7 +2303,22 @@ static void unpack_sgb_palette_ram(Emulator* e, int pal, u8 idx_lo, u8 idx_hi) {
                   data[6], data[7]);
 }
 
+static void reset_video(VideoTrace* video) {
+  if (!video) return;
+  ++video->generation;
+  video->count = 0;
+  memset(video->latest, 0, sizeof(video->latest));
+  memset(video->visible, 0, sizeof(video->visible));
+  memset(video->background, 0, sizeof(video->background));
+}
+
+VideoTrace* emulator_trace_video(Emulator* e) {
+  if (!e->video) e->video = calloc(1, sizeof(VideoTrace));
+  return e->video;
+}
+
 static void clear_frame_buffer(Emulator* e, RGBA color) {
+  reset_video(e->video);
   for (size_t i = 0; i < SCREEN_WIDTH * SCREEN_HEIGHT; ++i) {
     e->frame_buffer[i] = color;
   }
@@ -3395,6 +3428,27 @@ static u32 mode3_tick_count(Emulator* e) {
   return ticks;
 }
 
+/* Tags store a record number followed by flip bits and unflipped yyyxxx.
+ * The bounded dictionary is never allowed to alias a previous tile. */
+static inline u32 video_tile(Emulator* e, u32 index, u32 palette, u32 layer,
+                             const PaletteRGBA* colors) {
+  VideoTrace* video = e->video;
+  u32 id = index | ((palette & 7) << 10) | (layer << 13);
+  u32 slot = video->latest[id];
+  const u8* planes = &VRAM.data[index * 16];
+  VideoTile* t = &video->tiles[slot];
+  if (!slot || memcmp(t->planes, planes, 16) ||
+      memcmp(&t->palette, colors, sizeof(PaletteRGBA))) {
+    if (video->count >= TRACE_LIMIT - 1) return 0;
+    video->latest[id] = slot = ++video->count;
+    t = &video->tiles[slot];
+    t->identity = id;
+    memcpy(t->planes, planes, 16);
+    t->palette = *colors;
+  }
+  return slot << 8;
+}
+
 static void ppu_mode3_synchronize(Emulator* e) {
   u8 x = PPU.render_x;
   const u8 y = PPU.line_y;
@@ -3427,12 +3481,16 @@ static void ppu_mode3_synchronize(Emulator* e) {
   PaletteRGBA* pal = NULL;
   u8 lo = 0, hi = 0;
 
+  VideoTrace* video = SGB.mask == SGB_MASK_CANCEL && !IS_SGB ? e->video : NULL;
+  if (video && !x && !y && video->count >= 1536) reset_video(video);
+  u32 tag = 0;
   Bool priority = FALSE;
   int i;
   for (; PPU.mode3_render_ticks < TICKS && x < SCREEN_WIDTH;
        PPU.mode3_render_ticks += CPU_TICK, pixel += 4, x += 4) {
     Bool bg_is_zero[4] = {TRUE, TRUE, TRUE, TRUE},
          bg_priority[4] = {FALSE, FALSE, FALSE, FALSE};
+    u32 offset = y * SCREEN_WIDTH + x;
 
     for (i = 0; i < 4; ++i, ++mx) {
       if (UNLIKELY(window_counter-- == 0)) {
@@ -3481,15 +3539,25 @@ static void ppu_mode3_synchronize(Emulator* e) {
             lo = VRAM.data[tile_addr];
             hi = VRAM.data[tile_addr + 1];
           }
+          if (video) {
+            u8 attr = IS_CGB ? VRAM.data[0x2000 + map_addr] : 0;
+            tag = video_tile(e, tile_index, attr & 7, !!rendering_window, pal) |
+                  ((attr & 0x60) << 1) | (my7 << 3);
+          }
           u8 shift = mx & 7;
           lo <<= shift;
           hi <<= shift;
         }
         u8 palette_index = ((hi >> 6) & 2) | (lo >> 7);
         pixel[i] = pal->color[palette_index];
+        if (video) {
+          u32 source = tag | ((tag & 64) ? 7 - (mx & 7) : mx & 7);
+          video->visible[offset + i] = video->background[offset + i] = source;
+        }
         bg_is_zero[i] = palette_index == 0;
         bg_priority[i] = priority;
       } else {
+        if (video) video->visible[offset + i] = video->background[offset + i] = 0;
         if (IS_CGB) {
           pixel[i] = PPU.bgcp.palettes[0].color[0];
         } else if (IS_SGB) {
@@ -3560,6 +3628,7 @@ static void ppu_mode3_synchronize(Emulator* e) {
         assert(start >= 0 && start < 4);
         int end = MIN(3, ox_end); /* end is inclusive. */
         assert(end >= 0 && end < 4);
+        u32 object_tag = 0;
         for (i = start; i <= end; ++i, lo >>= 1, hi >>= 1) {
           u8 palette_index = ((hi & 1) << 1) | (lo & 1);
           if (palette_index != 0 && (!bg_priority[i] || bg_is_zero[i]) &&
@@ -3572,6 +3641,14 @@ static void ppu_mode3_synchronize(Emulator* e) {
                   pixel[i] = e->sgb_pal[palidx].color[sgb_color];
                 } else {
                   pixel[i] = pal->color[palette_index];
+                  if (video) {
+                    if (!object_tag)
+                      object_tag = video_tile(e, tile_index,
+                          IS_CGB ? o->cgb_palette : o->palette, 2, pal) |
+                          (o->xflip ? 64 : 0) | (o->yflip ? 128 : 0) | (oy << 3);
+                    u8 ox = i - ox_start;
+                    video->visible[offset + i] = object_tag | (o->xflip ? 7 - ox : ox);
+                  }
                 }
             }
         }
@@ -5001,6 +5078,7 @@ Result emulator_read_state(Emulator* e, const FileData* file_data) {
             "header mismatch: %u, expected %u.\n", new_state->header,
             SAVE_STATE_HEADER);
   memcpy(&e->state, new_state, sizeof(EmulatorState));
+  reset_video(e->video);
   set_cart_info(e, e->state.cart_info_index);
 
   if (IS_SGB) {
@@ -5114,6 +5192,7 @@ error:
 
 void emulator_delete(Emulator* e) {
   if (e) {
+    free(e->video);
     xfree(e->audio_buffer.data);
     file_data_delete(&e->file_data);
     xfree(e);

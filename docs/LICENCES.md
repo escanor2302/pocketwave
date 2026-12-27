@@ -4,17 +4,17 @@
 
 | Composant | Origine et usage | Licence et avis inclus |
 |---|---|---|
-| binjgb | [Révision 666cb0c8](https://github.com/binji/binjgb/tree/666cb0c8cd52b9a34fcea8f4b3ff00f26dcba447), fichiers `docs/binjgb.js` et `docs/binjgb.wasm` non modifiés. Cœur GB/GBC et pont JavaScript. | MIT, © 2016 Ben Smith. [Texte](../public/vendor/binjgb/LICENSE). Empreintes dans la [comparaison](MOTEURS.md). |
-| Emscripten et musl | Code d’exécution du projet compilé par l’amont. La version exacte de la chaîne utilisée pour les artefacts publiés n’a pas été établie. | [Avis Emscripten](../public/vendor/binjgb/EMSCRIPTEN.txt), MIT ou Illinois/NCSA. [Avis musl](../public/vendor/binjgb/MUSL.txt), MIT et précisions par composant. |
+| binjgb | [Révision 666cb0c8](https://github.com/binji/binjgb/tree/666cb0c8cd52b9a34fcea8f4b3ff00f26dcba447), complétée par la trace de rendu Pocketwave. Cœur GB/GBC et pont JavaScript. | MIT, © 2016 Ben Smith. [Texte](../public/vendor/binjgb/LICENSE). Empreintes dans la [note technique HD](HD.md). |
+| Emscripten et musl | Exécution Web compilée avec Emscripten 4.0.10. | [Avis Emscripten](../public/vendor/binjgb/EMSCRIPTEN.txt), MIT ou Illinois/NCSA. [Avis musl](../public/vendor/binjgb/MUSL.txt), MIT et précisions par composant. |
 | Space Grotesk | [Police variable du dépôt Google Fonts](https://github.com/google/fonts/tree/main/ofl/spacegrotesk), fichier renommé localement, sans modification de la police. | SIL Open Font License 1.1, © 2020 The Space Grotesk Project Authors. [Texte](../public/vendor/space-grotesk/OFL.txt). |
 
 Conserver les notices et les licences avec les fichiers. L’empreinte SHA-256 de `SpaceGrotesk.ttf` est `acad6de1fc93436f5c0f1f4137751ef04f1aea3063e7036535970ffcfbd79f72`.
 
-Le dossier [source/binjgb](../source/binjgb/) contient les sources de la cible Emscripten de la révision retenue, son pont, la configuration CMake et la licence. Les interfaces de bureau du dépôt amont et ses jeux de démonstration sont exclus. Le projet utilise les deux artefacts Web publiés par binjgb. La recompilation exacte du cœur n’a pas été vérifiée. Pour reconstruire la cible Web avec un SDK Emscripten et CMake déjà configurés, utiliser depuis la racine du projet les commandes suivantes.
+Le dossier [source/binjgb](../source/binjgb/) contient les sources de la cible Emscripten, la trace de provenance, le pont et la licence. Les interfaces de bureau du dépôt amont et ses jeux de démonstration sont exclus. Pour reconstruire la cible Web depuis la racine avec Emscripten 4.0.10 activé, lancer les commandes suivantes. Le déploiement habituel reprend les binaires déjà vérifiés.
 
 ```sh
-emcmake cmake -S source/binjgb -B build/binjgb -DWASM=ON -DCMAKE_BUILD_TYPE=Release
-cmake --build build/binjgb --target binjgb
+node scripts/wasm.mjs
+node scripts/build.mjs
 ```
 
 Le paysage, la texture et les icônes de Pocketwave sont produits par `scripts/art.mjs` ou tracés dans `index.html`. Le site ne contient ni BIOS propriétaire, ni jeu préinstallé, ni catalogue distant, ni mécanisme de téléchargement de ROM. La marque des consoles et les titres de jeux servent à identifier la compatibilité.

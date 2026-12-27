@@ -56,6 +56,14 @@ function steps() {
       ]
     },
     {
+      id: 'graphics', title: 'Graphismes HD',
+      topics: [
+        ['Rendu', '#open-settings', 'Avec un jeu ouvert, choisissez Réglages puis Graphismes. Passez de Normal à HD et comparez la scène en pause. Le réglage est mémorisé pour ce jeu.'],
+        ['Packs', '#open-settings', 'Sous Packs graphiques, importez un fichier .pwhd dans Fichiers et cochez-le. Le mode HD personnalisé utilise en priorité le premier pack actif de la liste.'],
+        ['Fluidité', '#open-settings', 'Essayez ×2 ou l’économie de batterie si le jeu ralentit. Revenez au mode Normal à tout moment pour retrouver les graphismes du jeu.']
+      ]
+    },
+    {
       id: 'codes', title: 'Gestionnaire de triches',
       topics: [
         ['Codes', '#open-cheats', 'Ouvrez Triches pendant le jeu. Nommez votre code GameShark ou Game Genie et saisissez une ligne par code. Vérifiez la langue et la version du jeu.'],

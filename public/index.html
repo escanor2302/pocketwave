@@ -14,6 +14,7 @@
   <link rel="icon" href="./assets/icon-192.png">
   <link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="./tutorial.css">
+  <link rel="stylesheet" href="./graphics.css">
   <script src="./vendor/binjgb/binjgb.js" defer></script>
   <script type="module" src="./js/app.js"></script>
 </head>
@@ -34,6 +35,7 @@
     <symbol id="shrink" viewBox="0 0 24 24"><path d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/></symbol>
     <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
     <symbol id="reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></symbol>
+    <symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
     <symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></symbol>
   </svg>
   <header>
@@ -110,7 +112,60 @@
       </div>
     </section>
     <section id="cheats" hidden></section>
+    <section id="graphics" hidden>
+      <div id="graphics-empty" hidden>
+        <p>Ouvrez un jeu pour choisir son rendu et gérer ses packs. Vos choix restent sur cet appareil, séparés pour chaque version du jeu.</p>
+        <button id="graphics-library" class="wide">Bibliothèque</button>
+      </div>
+      <div id="graphics-options" hidden>
+        <div class="hd-view">
+          <canvas id="hd-preview" width="160" height="144" aria-label="Aperçu de la partie en pause"></canvas>
+          <div>
+            <p id="hd-game"></p>
+            <strong id="hd-status" aria-live="polite"></strong>
+            <p id="hd-tip"></p>
+          </div>
+        </div>
+        <div class="pair hd-modes" role="group" aria-label="Mode graphique">
+          <button id="mode-normal">Normal</button>
+          <button id="mode-hd">HD</button>
+          <button id="mode-custom">HD personnalisé</button>
+        </div>
+        <fieldset id="hd-options">
+          <legend>Réglages HD</legend>
+          <label class="option">Résolution<select id="hd-scale">
+            <option value="1">Native · 160 × 144</option>
+            <option value="2">×2 · 320 × 288</option>
+            <option value="3">×3 · 480 × 432</option>
+            <option value="4">×4 · 640 × 576</option>
+          </select></label>
+          <label class="option">Netteté<input id="hd-sharpness" type="range" min="0" max="100" step="1"><output id="hd-sharpness-value" for="hd-sharpness"></output></label>
+          <label class="option">Qualité des effets<select id="hd-effects">
+            <option value="high">Élevée</option>
+            <option value="low">Réduite</option>
+          </select></label>
+          <label class="option">Ombres<input id="hd-shadows" type="checkbox"></label>
+          <label class="option">Correction des couleurs<input id="hd-color" type="checkbox"></label>
+          <label class="option">Économie de batterie<input id="hd-battery" type="checkbox"></label>
+        </fieldset>
+        <div id="packs">
+          <h2 tabindex="-1" id="packs-title">Packs graphiques</h2>
+          <p>Importez un fichier .pwhd puis cochez-le pour l’activer. Le premier pack actif est prioritaire. Les autres complètent le décor.</p>
+          <button class="wide" id="import-pack"><svg><use href="#upload"/></svg>Importer un pack</button>
+          <input type="file" id="pack-file" hidden>
+          <button class="wide" id="demo-pack" hidden>Ajouter la démo Crépuscule</button>
+          <div id="pack-list"></div>
+          <details id="hd-author">
+            <summary>Créer un pack</summary>
+            <p>Exportez les identifiants des tuiles de cette scène pour préparer le manifeste du pack. Le fichier JSON contient des données graphiques du jeu. Gardez-le sur cet appareil.</p>
+            <button id="export-tiles" class="wide">Exporter les tuiles en JSON</button>
+          </details>
+        </div>
+      </div>
+      <button id="graphics-back" class="wide">Retour aux réglages</button>
+    </section>
     <section id="settings" hidden>
+      <button id="open-graphics" class="wide"><svg><use href="#layers"/></svg>Graphismes <small>HD</small></button>
       <h2>Couleur de la console</h2>
       <div id="themes" class="pair">
         <button data-theme="coral">Corail</button><button data-theme="mint">Menthe</button><button data-theme="violet">Violet</button>
@@ -125,7 +180,7 @@
       <h2>Installation sur iPhone</h2>
       <p>Dans Safari, touchez Partager puis Sur l’écran d’accueil. Ouvrez l’icône avec Internet et attendez « Hors ligne prêt » avant d’importer vos jeux.</p>
       <p class="notice storage-note"></p>
-      <p class="credits">Pocketwave 1.1 · <a href="./vendor/binjgb/LICENSE" download="binjgb-MIT.txt">binjgb © Ben Smith, MIT</a> · <a href="./vendor/space-grotesk/OFL.txt" download="Space-Grotesk-OFL.txt">Space Grotesk, OFL</a></p>
+      <p class="credits">Pocketwave HD 2.0 · <a href="./vendor/binjgb/LICENSE" download="binjgb-MIT.txt">binjgb © Ben Smith, MIT</a> · <a href="./vendor/space-grotesk/OFL.txt" download="Space-Grotesk-OFL.txt">Space Grotesk, OFL</a></p>
     </section>
     <section id="volume" hidden>
       <label class="option" for="level">Volume du jeu <output id="percent"></output></label>

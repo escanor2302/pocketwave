@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { CORE_VERSION } from '../public/js/core.js'
 import { checksum } from '../public/js/storage.js'
-import { identifyProfile, yellowFR } from '../public/js/cheats/RomProfileRegistry.js'
+import { editionName, identifyProfile, yellowFR } from '../public/js/cheats/RomProfileRegistry.js'
 import { SaveBackupManager } from '../public/js/cheats/SaveBackupManager.js'
 import { FieldGate } from '../public/js/cheats/FieldGate.js'
 import { EncounterManager } from '../public/js/cheats/EncounterManager.js'
@@ -22,6 +22,18 @@ test('A profile requires matching cartridge bytes even after an IndexedDB lookup
   const wrong = new Uint8Array(0x100000)
   assert.equal(await identifyProfile('unknown', wrong), null)
   await assert.rejects(identifyProfile(yellowFR.hash, wrong), /endommagée/)
+})
+
+test('Enhanced editions retain separate labels and reject a mismatched cartridge', async () => {
+  const editions = [
+    ['d50bbefdd005a4bf275648b47698559e269f96a35d2726473d090a205a575772', 'Jaune Enhanced · FR 1.0'],
+    ['ccb5340f05e905b3d844a503fa42b38f2424edf5c005cc460e2c6ceb0502ff88', 'Jaune Enhanced · FR 1.1']
+  ]
+  for (const [hash, name] of editions) {
+    assert.equal(editionName(hash), name)
+    assert.equal(editionName(name), null)
+    await assert.rejects(identifyProfile(hash, new Uint8Array(0x100000)), /endommagée/)
+  }
 })
 
 test('Independent checksums cover the machine and cartridge copies', () => {

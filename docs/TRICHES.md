@@ -19,7 +19,9 @@ Les codes GameShark de type 01 écrivent en RAM de travail entre C000 et DFFF. L
 
 ## Profil Pokémon Jaune français
 
-Pocketwave vérifie le SHA-256 des octets de la cartouche locale. Les outils Pokémon reconnaissent l’édition française, Jaune Enhanced FR 1.0 et son pilote graphique. Les empreintes admises sont dans le [registre des profils](../public/js/cheats/RomProfileRegistry.js). Les autres ROM restent accessibles avec les codes universels. Noms, index internes des 151 espèces, attaques et statistiques de base proviennent de la cartouche importée. Les profils vérifiés partagent la disposition mémoire de l’édition française.
+Pocketwave vérifie le SHA-256 des octets de la cartouche locale. Les outils Pokémon reconnaissent l’édition française, Jaune Enhanced FR 1.0 et 1.1 ainsi que le pilote graphique. Les empreintes admises sont dans le [registre des profils](../public/js/cheats/RomProfileRegistry.js). Les autres ROM restent accessibles avec les codes universels. Noms, index internes des 151 espèces, attaques et statistiques de base proviennent de la cartouche importée. Les profils vérifiés partagent la disposition mémoire de l’édition française.
+
+Pour passer à la 1.1, sauvegardez dans le jeu puis exportez le fichier natif `.sav`. Appliquez le correctif 1.1 à l’original français depuis la bibliothèque. Ouvrez la nouvelle entrée et importez une copie du fichier `.sav`. Chaque édition conserve ses propres sauvegardes. Les états rapides doivent rester associés à leur édition de départ.
 
 ### Appliquer un correctif local
 

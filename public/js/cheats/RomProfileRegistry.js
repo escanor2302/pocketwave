@@ -11,6 +11,7 @@ export const yellowFR = Object.freeze({
 const profiles = new Map([[yellowFR.hash, yellowFR]])
 // Only verified graphical builds share the original French RAM layout.
 for (const [hash, title] of [
+  ['ccb5340f05e905b3d844a503fa42b38f2424edf5c005cc460e2c6ceb0502ff88', 'Jaune Enhanced · FR 1.1'],
   ['d50bbefdd005a4bf275648b47698559e269f96a35d2726473d090a205a575772', 'Jaune Enhanced · FR 1.0'],
   ['69284f497916b958bdf6eed12d6d3d3c3388799016d7f374279643df38f90406', 'Jaune Enhanced · Pilote FR']
 ]) {
